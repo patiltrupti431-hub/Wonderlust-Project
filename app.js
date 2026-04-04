@@ -11,7 +11,7 @@ const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
 
-// FIXED: Destructured MongoStore for connect-mongo v6
+
 const { MongoStore } = require("connect-mongo");
 
 const flash = require("connect-flash");
@@ -24,7 +24,7 @@ const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-// Use Environment Variables (Fall back to local if .env is missing)
+
 const dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wonderlust";
 const secret = process.env.SECRET || "mysupersrcretcode";
 
@@ -47,7 +47,7 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
-// MongoStore initialization for v6
+
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
